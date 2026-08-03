@@ -1,7 +1,7 @@
 
-R Under development (unstable) (2014-10-19 r66802) -- "Unsuffered Consequences"
-Copyright (C) 2014 The R Foundation for Statistical Computing
-Platform: x86_64-apple-darwin13.3.0 (64-bit)
+R Under development (unstable) (2026-08-03 r90343) -- "Unsuffered Consequences"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin25.6.0
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
 You are welcome to redistribute it under certain conditions.
@@ -23,6 +23,7 @@ Type 'q()' to quit R.
 > library('gee')
 > 
 > base::assign(".oldSearch", base::search(), pos = 'CheckExEnv')
+> base::assign(".old_wd", base::getwd(), pos = 'CheckExEnv')
 > cleanEx()
 > nameEx("gee")
 > ### * gee
@@ -36,7 +37,6 @@ Type 'q()' to quit R.
 > 
 > ### ** Examples
 > 
-> data(warpbreaks)
 > ## marginal analysis of random effects model for wool
 > summary(gee(breaks ~ tension, id=wool, data=warpbreaks, corstr="exchangeable"))
 Beginning Cgee S-function, @(#) geeformula.q 4.13 98/01/27
@@ -414,14 +414,12 @@ Working Correlation
 [26,] 1.000000e+00 3.540253e-02
 [27,] 3.540253e-02 1.000000e+00
 > 
-> if(require(MASS)) {
-+ data(OME)
+> if(length(data(OME, package="MASS"))) {
 + ## not fully appropriate link for these data.
 + (fm <- gee(cbind(Correct, Trials-Correct) ~ Loud + Age + OME, id = ID,
 +            data = OME, family = binomial, corstr = "exchangeable"))
 + summary(fm)
 + }
-Loading required package: MASS
 Beginning Cgee S-function, @(#) geeformula.q 4.13 98/01/27
 running glm to get initial regression estimate
 (Intercept)        Loud         Age     OMEhigh      OMElow 
@@ -615,9 +613,10 @@ Working Correlation
 > 
 > ### * <FOOTER>
 > ###
+> cleanEx()
 > options(digits = 7L)
 > base::cat("Time elapsed: ", proc.time() - base::get("ptime", pos = 'CheckExEnv'),"\n")
-Time elapsed:  0.28 0.018 0.299 0 0 
+Time elapsed:  0.059 0.01 0.07 0 0 
 > grDevices::dev.off()
 null device 
           1 
