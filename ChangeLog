@@ -1,3 +1,19 @@
+Version 4.13-31 2026-11-30
+
+	NAMESPACE, R/ugge.R: use model.offset, quote args to model.extract
+
+Version 4.13-30 2026-08-01
+
+	man/gee.Rd: improve conditioning on MASS
+
+Version 4.13-29 2024-12-19
+
+	Change maintainer email address.
+
+Version 4.13-28 2026-08-01
+
+	Add some RF_ prefixes
+
 Version 4.13-27 2024-05-25
 
 	src/ugee.c: Win64 has sizeof() as unisigned long long

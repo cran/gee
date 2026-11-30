@@ -166,8 +166,8 @@ gee <- function(formula = formula(data), id = id, data = parent.frame(),
         if (dim(y)[2]>2)
             stop("Only binomial response matrices (2 columns)")
     }
-    offset <- model.extract(m, offset)
-    id <- model.extract(m, id)
+    offset <- model.offset(m)
+    id <- model.extract(m, "id")
     if(is.null(id)) {
         stop("Id variable not found")
     }

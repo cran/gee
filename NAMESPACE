@@ -1,6 +1,6 @@
 useDynLib(gee, .registration = TRUE)
 
-importFrom(stats, gaussian, model.extract, model.matrix, quantile)
+importFrom(stats, gaussian, model.extract, model.matrix, model.offset, quantile)
 
 export(gee)
 

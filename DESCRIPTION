@@ -1,9 +1,9 @@
 Package: gee
 Title: Generalized Estimation Equation Solver
-Version: 4.13-30
+Version: 4.13-31
 Depends: stats
 Suggests: MASS
-Date: 2026-08-01
+Date: 2026-11-30
 DateNote: Gee version 1998-01-27
 Authors@R: c(person(c("Vincent", "J"), "Carey", role = "aut"),
 	     person(c("Thomas", "S"), "Lumley", role = "trl",
@@ -16,11 +16,11 @@ Authors@R: c(person(c("Vincent", "J"), "Carey", role = "aut"),
 Description: Generalized Estimation Equation solver.
 License: GPL-2
 NeedsCompilation: yes
-Packaged: 2026-08-03 10:55:55 UTC; ripley
+Packaged: 2026-11-30 08:33:16 UTC; ripley
 Author: Vincent J Carey [aut],
   Thomas S Lumley [trl] (R port of versions 3.13 and 4.4),
   Cleve Moler [ctb] (LINPACK routines in src/d*),
   Brian Ripley [trl, cre, ctb] (R port of version 4.13 and updates)
 Maintainer: Brian Ripley <Brian.Ripley@R-project.org>
 Repository: CRAN
-Date/Publication: 2026-08-03 13:11:41 UTC
+Date/Publication: 2026-11-30 08:47:21 UTC
